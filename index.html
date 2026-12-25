@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carlos &amp; Luísa em Alto Caparaó • Nosso Réveillon na Serra</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond / Playfair Display (serifada romântica) + Plus Jakarta Sans (limpa) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            sand: '#F2E9DC',
+            linen: '#E6D9C5',
+            olive: '#56644B',
+            emeraldSoft: '#3D5245',
+            forest: '#2A3A30',
+            sage: '#8FA086',
+            champagne: '#C8A96B',
+            goldSoft: '#E2CB99',
+            terracotta: '#A96E52',
+            bark: '#433831',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 35px -10px rgba(42, 58, 48, 0.12)',
+            card: '0 6px 24px -8px rgba(67, 56, 49, 0.10)',
+            glow: '0 0 25px rgba(200, 169, 107, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estilos sutis e animações românticas */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FAF6F0;
+      color: #433831;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(143, 160, 134, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 88% 25%, rgba(200, 169, 107, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(169, 110, 82, 0.08) 0%, transparent 45%);
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: rgba(255, 252, 247, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(200, 169, 107, 0.28);
+    }
+
+    .hero-gradient {
+      background:
+        linear-gradient(160deg, rgba(42, 58, 48, 0.90) 0%, rgba(61, 82, 69, 0.82) 55%, rgba(86, 100, 75, 0.78) 100%),
+        radial-gradient(circle at 75% 20%, rgba(226, 203, 153, 0.35) 0%, transparent 55%);
+    }
+
+    /* Transição suave das abas */
+    .tab-panel {
+      animation: fadeSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Acordeão suave */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.35s ease;
+      opacity: 0;
+    }
+    .accordion-item.open .accordion-content {
+      max-height: 400px;
+      opacity: 1;
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(180deg);
+    }
+    .accordion-icon {
+      transition: transform 0.3s ease;
+    }
+
+    /* Flip card para as dicas do clima & Fox */
+    .flip-card {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Efeito de corações/brilhos flutuantes ao concluir passeios */
+    .floating-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 1.25rem;
+      animation: floatUp 1.5s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.8) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), -110px) scale(1.35) rotate(var(--rot));
+      }
+    }
+
+    /* Barra de rolagem delicada */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F2E9DC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C8A96B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A96E52;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-champagne/30 selection:text-forest">
+
+  <!-- Barra de Navegação Delicada -->
+  <nav class="sticky top-0 z-40 glass-card border-b border-champagne/25 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="#topo" class="flex items-center gap-2 text-forest group">
+        <svg class="w-5 h-5 text-champagne transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3l4 8 5-5 5 15H2L8 3z"/>
+        </svg>
+        <span class="font-serif text-lg sm:text-xl font-semibold tracking-wide">Alto Caparaó</span>
+        <span class="hidden sm:inline text-xs uppercase tracking-[0.18em] text-terracotta/90 font-medium">• 29 Dez – 01 Jan</span>
+      </a>
+      <div class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm font-medium text-forest/85">
+        <a href="#roteiro" class="hover:text-terracotta transition px-2 py-1 rounded-full">Roteiro</a>
+        <a href="#checklist" class="hover:text-terracotta transition px-2 py-1 rounded-full">Mala</a>
+        <a href="#dicas" class="hover:text-terracotta transition px-2 py-1 rounded-full">Clima & Fox</a>
+        <a href="#diario" class="hover:text-terracotta transition px-2 py-1 rounded-full">Diário</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO ROMÂNTICO -->
+  <header id="topo" class="relative hero-gradient text-cream overflow-hidden">
+    <!-- Detalhes botânicos sutis em SVG -->
+    <svg class="absolute -left-10 -bottom-10 w-64 h-64 text-goldSoft/15 pointer-events-none" viewBox="0 0 200 200" fill="none">
+      <path d="M100 180 C60 140, 20 120, 30 70 C70 80, 95 110, 100 180 Z" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M100 180 C140 140, 180 120, 170 70 C130 80, 105 110, 100 180 Z" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M100 180 C100 120, 100 70, 100 20" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="100" cy="20" r="4" fill="currentColor"/>
+    </svg>
+    <svg class="absolute -right-8 top-6 w-56 h-56 text-goldSoft/15 pointer-events-none" viewBox="0 0 200 200" fill="none">
+      <path d="M20 140 Q70 60 110 120 T190 90" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M10 165 Q65 95 120 145 T200 115" stroke="currentColor" stroke-width="1"/>
+    </svg>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-20 sm:pb-24 text-center relative z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream/10 border border-goldSoft/35 text-goldSoft text-xs uppercase tracking-[0.2em] mb-6">
+        <span>Coração do Alto Chalés</span>
+        <span>•</span>
+        <span>Réveillon 2026 / 2027</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-6xl font-semibold leading-tight tracking-tight text-cream drop-shadow-sm">
+        Carlos &amp; Luísa em Alto Caparaó
+      </h1>
+      <p class="mt-2 font-serif italic text-2xl sm:text-3xl text-goldSoft">
+        29 de dezembro a 01 de janeiro • Nosso Réveillon na Serra
+      </p>
+
+      <!-- Nome do Casal Personalizável -->
+      <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-2 bg-forest/50 border border-goldSoft/30 rounded-full px-4 py-2">
+        <span class="text-goldSoft text-sm">♥</span>
+        <span id="coupleDisplay" class="font-serif text-lg sm:text-xl text-cream tracking-wide">Carlos &amp; Luísa</span>
+        <button id="editCoupleBtn" type="button" class="ml-1 text-xs px-2.5 py-1 rounded-full bg-goldSoft/20 hover:bg-goldSoft/35 text-goldSoft transition cursor-pointer" title="Personalizar nome do casal">
+          Editar nomes
+        </button>
+      </div>
+
+      <p class="mt-5 max-w-xl mx-auto text-sm sm:text-base text-cream/85 leading-relaxed font-light">
+        Quatro dias de águas cristalinas, manhãs de sol na serra, cafés especiais, estrada tranquila no nosso Fox e uma virada de ano inesquecível a dois.
+      </p>
+
+      <!-- Contagem Regressiva -->
+      <div class="mt-9 max-w-xl mx-auto">
+        <p id="countdownLabel" class="text-[11px] uppercase tracking-[0.22em] text-goldSoft/90 mb-3">
+          Contagem regressiva para a nossa partida (29/12 às 08h)
+        </p>
+        <div id="countdownGrid" class="grid grid-cols-4 gap-2.5 sm:gap-4">
+          <div class="bg-cream/10 backdrop-blur-sm border border-goldSoft/25 rounded-2xl py-3 sm:py-4">
+            <div id="cdDays" class="font-serif text-2xl sm:text-4xl font-semibold text-cream">00</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-goldSoft/90 mt-1">Dias</div>
+          </div>
+          <div class="bg-cream/10 backdrop-blur-sm border border-goldSoft/25 rounded-2xl py-3 sm:py-4">
+            <div id="cdHours" class="font-serif text-2xl sm:text-4xl font-semibold text-cream">00</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-goldSoft/90 mt-1">Horas</div>
+          </div>
+          <div class="bg-cream/10 backdrop-blur-sm border border-goldSoft/25 rounded-2xl py-3 sm:py-4">
+            <div id="cdMinutes" class="font-serif text-2xl sm:text-4xl font-semibold text-cream">00</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-goldSoft/90 mt-1">Min</div>
+          </div>
+          <div class="bg-cream/10 backdrop-blur-sm border border-goldSoft/25 rounded-2xl py-3 sm:py-4">
+            <div id="cdSeconds" class="font-serif text-2xl sm:text-4xl font-semibold text-cream">00</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-goldSoft/90 mt-1">Seg</div>
+          </div>
+        </div>
+        <div id="welcomeMessage" class="hidden mt-4 p-4 rounded-2xl bg-goldSoft/20 border border-goldSoft/40 text-cream font-serif text-xl italic">
+          Chegou o grande dia, Carlos &amp; Luísa! Aproveitem cada cachoeira, cada pôr do sol e cada abraço nas montanhas. ✨♥
+        </div>
+      </div>
+
+      <!-- Progresso Geral do Roteiro -->
+      <div class="mt-9 max-w-md mx-auto bg-forest/45 border border-goldSoft/25 rounded-2xl px-5 py-3.5 text-left">
+        <div class="flex items-center justify-between text-xs text-cream/90 mb-2">
+          <span class="font-medium tracking-wide">Progresso das nossas memórias</span>
+          <span id="overallProgressText" class="font-semibold text-goldSoft">0%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-cream/15 overflow-hidden">
+          <div id="overallProgressBar" class="h-full rounded-full bg-gradient-to-r from-champagne via-goldSoft to-sage transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-16">
+
+    <!-- SEÇÃO 1: ROTEIRO INTERATIVO POR DIA -->
+    <section id="roteiro" class="scroll-mt-20">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="text-xs uppercase tracking-[0.22em] text-terracotta font-semibold">Nosso Roteiro Dia a Dia</span>
+        <h2 class="font-serif text-3xl sm:text-5xl text-forest font-semibold mt-1">
+          Águas, Serra & Romance
+        </h2>
+        <p class="text-sm sm:text-base text-bark/75 mt-2">
+          Planejado para aproveitar o <strong>Horário de Ouro (manhãs de sol)</strong>, respeitar o fechamento de quarta do parque e cuidar bem do nosso Fox.
+        </p>
+      </div>
+
+      <!-- Abas dos Dias -->
+      <div role="tablist" aria-label="Dias do roteiro" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-7">
+        <button data-day="1" class="day-tab active cursor-pointer rounded-2xl p-3 sm:p-4 text-left transition-all border border-champagne/40 bg-forest text-cream shadow-soft">
+          <div class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-goldSoft">Dia 1 • Terça</div>
+          <div class="font-serif text-lg sm:text-xl font-semibold leading-tight mt-0.5">29 Dezembro</div>
+          <div class="text-[11px] opacity-85 mt-1 truncate">Portaria Mineira</div>
+        </button>
+
+        <button data-day="2" class="day-tab cursor-pointer rounded-2xl p-3 sm:p-4 text-left transition-all border border-linen bg-cream/90 hover:bg-sand text-forest">
+          <div class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-terracotta">Dia 2 • Quarta</div>
+          <div class="font-serif text-lg sm:text-xl font-semibold leading-tight mt-0.5">30 Dezembro</div>
+          <div class="text-[11px] text-bark/70 mt-1 truncate">Fora do Parque</div>
+        </button>
+
+        <button data-day="3" class="day-tab cursor-pointer rounded-2xl p-3 sm:p-4 text-left transition-all border border-linen bg-cream/90 hover:bg-sand text-forest">
+          <div class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-terracotta">Dia 3 • Quinta</div>
+          <div class="font-serif text-lg sm:text-xl font-semibold leading-tight mt-0.5">31 Dezembro</div>
+          <div class="text-[11px] text-bark/70 mt-1 truncate">Andorinhas & Virada</div>
+        </button>
+
+        <button data-day="4" class="day-tab cursor-pointer rounded-2xl p-3 sm:p-4 text-left transition-all border border-linen bg-cream/90 hover:bg-sand text-forest">
+          <div class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-terracotta">Dia 4 • Sexta</div>
+          <div class="font-serif text-lg sm:text-xl font-semibold leading-tight mt-0.5">01 Janeiro</div>
+          <div class="text-[11px] text-bark/70 mt-1 truncate">Bonita & Despedida</div>
+        </button>
+      </div>
+
+      <!-- Conteúdo Dinâmico do Dia Selecionado -->
+      <div id="dayContent" class="tab-panel"></div>
+    </section>
+
+    <!-- SEÇÃO 2: CLIMA & DICAS DO FOX (Flip Cards + Acordeão) -->
+    <section id="dicas" class="scroll-mt-20">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="text-xs uppercase tracking-[0.22em] text-terracotta font-semibold">Planejamento Inteligente</span>
+        <h2 class="font-serif text-3xl sm:text-5xl text-forest font-semibold mt-1">
+          Clima de Verão & Nosso Fox
+        </h2>
+        <p class="text-sm sm:text-base text-bark/75 mt-2">
+          Toque ou clique nos cartões abaixo para virar e descobrir os segredos de uma viagem tranquila.
+        </p>
+      </div>
+
+      <!-- Flip Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-7">
+        <!-- Card 1 -->
+        <div class="flip-card h-56 cursor-pointer" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front glass-card rounded-3xl p-6 flex flex-col justify-between shadow-card">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-goldSoft/30 text-terracotta flex items-center justify-center text-xl">☀️</span>
+                <span class="text-[10px] uppercase tracking-widest text-olive/80 font-semibold">Toque p/ virar</span>
+              </div>
+              <div>
+                <h3 class="font-serif text-2xl font-semibold text-forest">Horário de Ouro</h3>
+                <p class="text-sm text-bark/75 mt-1">08h00 às 09h00</p>
+              </div>
+            </div>
+            <div class="flip-card-back rounded-3xl p-6 flex flex-col justify-center bg-forest text-cream shadow-soft border border-champagne/40">
+              <div class="text-xs uppercase tracking-widest text-goldSoft mb-2">Dica de Ouro</div>
+              <p class="text-sm leading-relaxed text-cream/90">
+                No verão em Alto Caparaó, as manhãs são mais ensolaradas e abertas (28°C–33°C de máxima). Chegar cedo garante águas mais calmas, luz linda para fotos e retorno antes das chuvas da tarde.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="flip-card h-56 cursor-pointer" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front glass-card rounded-3xl p-6 flex flex-col justify-between shadow-card">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-sage/25 text-forest flex items-center justify-center text-xl">🌧️</span>
+                <span class="text-[10px] uppercase tracking-widest text-olive/80 font-semibold">Toque p/ virar</span>
+              </div>
+              <div>
+                <h3 class="font-serif text-2xl font-semibold text-forest">Tardes na Serra</h3>
+                <p class="text-sm text-bark/75 mt-1">Chuva rápida & chalé</p>
+              </div>
+            </div>
+            <div class="flip-card-back rounded-3xl p-6 flex flex-col justify-center bg-emeraldSoft text-cream shadow-soft border border-champagne/40">
+              <div class="text-xs uppercase tracking-widest text-goldSoft mb-2">Conforto a Dois</div>
+              <p class="text-sm leading-relaxed text-cream/90">
+                Entre a tarde e o início da noite há sempre chance de pancadas isoladas de verão. É a desculpa perfeita para curtir um café especial, o chalé no Coração do Alto e um bom vinho!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="flip-card h-56 cursor-pointer" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front glass-card rounded-3xl p-6 flex flex-col justify-between shadow-card">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center text-xl">🚗</span>
+                <span class="text-[10px] uppercase tracking-widest text-olive/80 font-semibold">Toque p/ virar</span>
+              </div>
+              <div>
+                <h3 class="font-serif text-2xl font-semibold text-forest">Cuidados com o Fox</h3>
+                <p class="text-sm text-bark/75 mt-1">Carro comum na serra</p>
+              </div>
+            </div>
+            <div class="flip-card-back rounded-3xl p-6 flex flex-col justify-center bg-bark text-cream shadow-soft border border-champagne/40">
+              <div class="text-xs uppercase tracking-widest text-goldSoft mb-2">Estradas & Segurança</div>
+              <p class="text-sm leading-relaxed text-cream/90">
+                O Vale Verde e as Andorinhas têm acesso ótimo. Antes de subir até o Vale Encantado, confirme na portaria se não há barro. Evite trechos íngremes de terra se chover forte.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Acordeão extra -->
+      <div class="glass-card rounded-3xl divide-y divide-linen overflow-hidden shadow-card">
+        <div class="accordion-item">
+          <button type="button" class="w-full px-6 py-4 flex items-center justify-between text-left cursor-pointer hover:bg-sand/40 transition" onclick="this.parentElement.classList.toggle('open')">
+            <span class="font-serif text-xl font-semibold text-forest">Por que o Parque Nacional não está no Dia 2 (30/12)?</span>
+            <span class="accordion-icon text-champagne text-xl">▾</span>
+          </button>
+          <div class="accordion-content px-6">
+            <p class="pb-5 text-sm text-bark/80 leading-relaxed">
+              O Parque Nacional do Caparaó (e o Parque Cachoeira das Andorinhas) fecham às <strong>quartas-feiras</strong> para manutenção. Por isso, nossa quarta-feira foi pensada para cachoeiras <strong>fora do parque</strong> que abrem normalmente (como a Cachoeira do Rogério, Farofa e Sete Pilões) + o delicioso Café Cilla à tarde!
+            </p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="w-full px-6 py-4 flex items-center justify-between text-left cursor-pointer hover:bg-sand/40 transition" onclick="this.parentElement.classList.toggle('open')">
+            <span class="font-serif text-xl font-semibold text-forest">Qual é a melhor escolha para a Noite de Réveillon (31/12)?</span>
+            <span class="accordion-icon text-champagne text-xl">▾</span>
+          </button>
+          <div class="accordion-content px-6">
+            <p class="pb-5 text-sm text-bark/80 leading-relaxed">
+              Duas opções maravilhosas: consultar com antecedência a reserva de jantar especial no <strong>Estância Gourmet</strong> (na Rua Vale Verde) ou viver uma noite intimista no <strong>Coração do Alto Chalés</strong> com espumante gelado, tábua de queijos, frutas e música ambiente — sem precisar dirigir à noite na serra.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: CHECKLIST INTERATIVO DE MALA -->
+    <section id="checklist" class="scroll-mt-20">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="text-xs uppercase tracking-[0.22em] text-terracotta font-semibold">Preparando a Bagagem</span>
+        <h2 class="font-serif text-3xl sm:text-5xl text-forest font-semibold mt-1">
+          Checklist de Mala do Casal
+        </h2>
+        <p class="text-sm sm:text-base text-bark/75 mt-2">
+          Tudo fica salvo automaticamente neste aparelho. Adicione itens personalizados se lembrar de algo especial!
+        </p>
+      </div>
+
+      <div class="glass-card rounded-3xl p-5 sm:p-8 shadow-soft">
+        <!-- Barra de progresso da mala -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="text-xs uppercase tracking-[0.18em] text-olive font-semibold">Itens prontos</span>
+            <div id="checklistStats" class="font-serif text-2xl text-forest font-semibold">0 de 0 na mala</div>
+          </div>
+          <div class="w-full sm:w-64">
+            <div class="w-full h-3 rounded-full bg-sand overflow-hidden border border-linen">
+              <div id="checklistProgressBar" class="h-full rounded-full bg-gradient-to-r from-olive via-champagne to-terracotta transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categorias renderizadas por JS -->
+        <div id="checklistGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6"></div>
+
+        <!-- Adicionar item personalizado -->
+        <form id="addChecklistForm" class="mt-7 pt-6 border-t border-linen flex flex-col sm:flex-row gap-3">
+          <select id="newItemCategory" class="rounded-xl border border-linen bg-cream px-3.5 py-2.5 text-sm text-forest focus:outline-none focus:ring-2 focus:ring-champagne">
+            <option value="cachoeiras">Cachoeiras & Trilhas</option>
+            <option value="reveillon">Noite de Réveillon</option>
+            <option value="carro">Carro & Estradas</option>
+          </select>
+          <input id="newItemText" type="text" placeholder="Ex: Câmera, roupão, playlist baixada..." class="flex-1 rounded-xl border border-linen bg-cream px-4 py-2.5 text-sm text-bark placeholder:text-bark/45 focus:outline-none focus:ring-2 focus:ring-champagne" required />
+          <button type="submit" class="cursor-pointer rounded-xl bg-forest hover:bg-emeraldSoft text-cream font-medium text-sm px-5 py-2.5 transition shadow-sm">
+            + Adicionar
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: NOSSO DIÁRIO & MEMÓRIAS + PLAYLIST -->
+    <section id="diario" class="scroll-mt-20">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <!-- Diário do Casal -->
+        <div class="lg:col-span-2 glass-card rounded-3xl p-6 sm:p-8 shadow-soft">
+          <span class="text-xs uppercase tracking-[0.22em] text-terracotta font-semibold">Caderno de Viagem</span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-forest font-semibold mt-1">
+            Diário &amp; Memórias de Carlos &amp; Luísa
+          </h2>
+          <p class="text-sm text-bark/75 mt-1 mb-5">
+            Anote o que mais amaram em cada dia, frases marcantes, cafés preferidos ou o desejo feito na virada do ano.
+          </p>
+
+          <textarea id="diaryNoteInput" rows="4" placeholder="Escreva aqui uma memória, um desejo para 2027 ou o que mais encantou vocês hoje..." class="w-full rounded-2xl border border-linen bg-cream/90 p-4 text-sm text-bark placeholder:text-bark/45 focus:outline-none focus:ring-2 focus:ring-champagne resize-none"></textarea>
+
+          <div class="flex items-center justify-between gap-3 mt-3">
+            <span class="text-xs text-olive/80">Salvo automaticamente no seu navegador ♥</span>
+            <button id="saveDiaryBtn" type="button" class="cursor-pointer rounded-xl bg-terracotta hover:bg-bark text-cream text-sm font-medium px-5 py-2.5 transition shadow-sm">
+              Guardar memória ✨
+            </button>
+          </div>
+
+          <div id="diaryList" class="mt-6 space-y-3"></div>
+        </div>
+
+        <!-- Card Decorativo de Playlist Romântica -->
+        <div class="rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-forest via-emeraldSoft to-olive text-cream shadow-soft border border-champagne/35 relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-goldSoft/15 blur-xl pointer-events-none"></div>
+          <div class="relative z-10">
+            <div class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-goldSoft mb-4">
+              <span>♪</span>
+              <span>Trilha da Estrada</span>
+            </div>
+            <h3 class="font-serif text-3xl font-semibold leading-tight">
+              Serra, Café &amp; Carlos &amp; Luísa
+            </h3>
+            <p class="text-xs text-cream/80 mt-2 leading-relaxed">
+              Sugestão de clima sonoro para a subida de Fox e para a nossa noite de espumante no chalé.
+            </p>
+
+            <!-- Barrinhas musicais decorativas -->
+            <div class="mt-5 flex items-end gap-1.5 h-8 opacity-90">
+              <span class="w-1.5 bg-goldSoft rounded-full h-3"></span>
+              <span class="w-1.5 bg-goldSoft rounded-full h-6"></span>
+              <span class="w-1.5 bg-goldSoft rounded-full h-4"></span>
+              <span class="w-1.5 bg-goldSoft rounded-full h-8"></span>
+              <span class="w-1.5 bg-goldSoft rounded-full h-5"></span>
+              <span class="w-1.5 bg-goldSoft rounded-full h-7"></span>
+              <span class="w-1.5 bg-goldSoft rounded-full h-3"></span>
+              <span class="w-1.5 bg-goldSoft rounded-full h-6"></span>
+            </div>
+
+            <div class="mt-6 space-y-2.5 text-xs text-cream/90 border-t border-goldSoft/25 pt-4">
+              <div class="flex items-center justify-between">
+                <span>1. MPB & Bossa Nova suave</span>
+                <span class="text-goldSoft">Manhã</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>2. Folk acústico para a serra</span>
+                <span class="text-goldSoft">Estrada</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>3. Jazz & Piano romântico</span>
+                <span class="text-goldSoft">31/12</span>
+              </div>
+            </div>
+
+            <a href="https://open.spotify.com/search/mpb%20romantica%20viagem" target="_blank" rel="noopener noreferrer" class="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-champagne hover:bg-goldSoft text-forest font-semibold text-sm py-3 transition shadow-glow">
+              <span>Abrir busca no Spotify</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="border-t border-linen bg-sand/50 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 text-center">
+      <p class="font-serif italic text-xl text-forest">
+        “Entre as montanhas do Caparaó, que 2027 comece leve, feliz e de mãos dadas para Carlos &amp; Luísa.”
+      </p>
+      <p class="text-xs text-bark/60 mt-2 tracking-wide">
+        Carlos &amp; Luísa • 29/12/2026 – 01/01/2027 • Hospedagem: Coração do Alto Chalés
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast de Notificação (substitui alert()) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-forest text-cream text-sm font-medium shadow-soft border border-goldSoft/40 opacity-0 pointer-events-none transition-all duration-300"></div>
+
+  <!-- Modal simples para editar nome do casal -->
+  <div id="coupleModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-forest/50 backdrop-blur-sm px-4">
+    <div class="glass-card rounded-3xl p-6 sm:p-7 max-w-sm w-full shadow-soft">
+      <h3 class="font-serif text-2xl font-semibold text-forest">Personalizar nossos nomes</h3>
+      <p class="text-xs text-bark/75 mt-1 mb-4">Como vocês gostariam de aparecer no topo do roteiro?</p>
+      <input id="coupleInput" type="text" placeholder="Ex: Carlos & Luísa" class="w-full rounded-xl border border-linen bg-cream px-4 py-2.5 text-sm text-bark focus:outline-none focus:ring-2 focus:ring-champagne" />
+      <div class="flex justify-end gap-2 mt-5">
+        <button id="cancelCoupleBtn" type="button" class="cursor-pointer rounded-xl px-4 py-2 text-sm text-bark/80 hover:bg-sand transition">Cancelar</button>
+        <button id="saveCoupleBtn" type="button" class="cursor-pointer rounded-xl bg-forest text-cream px-5 py-2 text-sm font-medium hover:bg-emeraldSoft transition">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================
+    // DADOS DO ROTEIRO
+    // ============================
+    const itineraryData = {
+      1: {
+        title: "Eixo Portaria Mineira",
+        subtitle: "Terça-feira, 29 de dezembro de 2026",
+        badge: "Dia de estreia no Parque Nacional",
+        tip: "Aproveite a manhã de sol para os primeiros mergulhos no mesmo trajeto do parque (antes do fechamento de quarta, 30/12) e faça o check-in com calma antes da chuva de fim de tarde.",
+        activities: [
+          {
+            id: "d1-vale-verde",
+            period: "Manhã • 08h30",
+            name: "Vale Verde",
+            tag: "Acesso tranquilo p/ Fox",
+            desc: "Comece o dia nas piscinas naturais de águas cristalinas da parte baixa do Parque Nacional do Caparaó. Trilha curta, calçada e perfeita para aproveitar o sol da manhã."
+          },
+          {
+            id: "d1-poco-das-antas",
+            period: "Meio da manhã • 10h00",
+            name: "Poço das Antas",
+            tag: "Mesma rota do parque",
+            desc: "Encaixe natural logo após o Vale Verde e antes do Vale Encantado, dentro do Parque Nacional do Caparaó. Fica no mesmo trajeto da terça-feira — ótimo para aproveitar um mergulho extra antes de o parque fechar na quarta (30/12)."
+          },
+          {
+            id: "d1-vale-encantado",
+            period: "Fim da manhã",
+            name: "Vale Encantado",
+            tag: "Verificar estrada antes",
+            desc: "Poços de cor esmeralda incríveis na mesma região. Confirme na portaria as condições da estrada antes de subir de Fox caso tenha chovido na madrugada."
+          },
+          {
+            id: "d1-almoco-mirante",
+            period: "Início da tarde",
+            name: "Mirante do Jacu & Almoço no Centro",
+            tag: "Antes da chuva",
+            desc: "Parada rápida no Mirante do Jacu para fotos do vale e descida tranquila para almoçar no centro (ex.: Restaurante Rancho Caparaó)."
+          },
+          {
+            id: "d1-chale",
+            period: "Tarde & Noite",
+            name: "Check-in no Coração do Alto Chalés",
+            tag: "Momento a dois",
+            desc: "Tarde romântica para curtir a paz da zona rural, descansar da estrada e apreciar o fim de dia abraçadinhos."
+          }
+        ]
+      },
+      2: {
+        title: "Eixo Fora do Parque",
+        subtitle: "Quarta-feira, 30 de dezembro de 2026",
+        badge: "Parque Nacional fecha às quartas",
+        tip: "Estratégia inteligente: hoje visitamos cachoeiras lindas fora do parque (que abrem normalmente) e fechamos com café especial!",
+        activities: [
+          {
+            id: "d2-rogerio",
+            period: "Manhã • 09h00",
+            name: "Cachoeira do Rogério (Rio Claro / Iúna)",
+            tag: "Aberta às quartas",
+            desc: "Ótima opção fora da área fechada do Parque Nacional. Cheguem perto da abertura (9h) para curtir o poço natural em meio à mata com o sol da manhã."
+          },
+          {
+            id: "d2-farofa-setepiloes",
+            period: "Fim da manhã / Meio-dia",
+            name: "Cachoeira da Farofa ou Sete Pilões",
+            tag: "Opção extra",
+            desc: "Se o clima estiver firme e quiserem esticar o banho de rio, escolha uma segunda queda aberta diariamente na região (Farofa ou Sete Pilões) conforme o GPS."
+          },
+          {
+            id: "d2-cafe-cilla",
+            period: "Tarde • Café Especial",
+            name: "Café Cilla",
+            tag: "Experiência de casal",
+            desc: "Hora de desacelerar na zona rural (Córrego Três Barras) com degustação de cafés especiais direto da região produtora — perfeito para fugir de qualquer chuva da tarde."
+          }
+        ]
+      },
+      3: {
+        title: "Complexo de Múltiplas Quedas & Virada",
+        subtitle: "Quinta-feira, 31 de dezembro de 2026",
+        badge: "O grande dia de Réveillon ✨",
+        tip: "Dia prático: várias cachoeiras no mesmo lugar sem tirar o Fox do estacionamento, voltando cedo para se arrumar com calma para a virada!",
+        activities: [
+          {
+            id: "d3-andorinhas",
+            period: "Manhã & Almoço • 09h00",
+            name: "Parque Cachoeira das Andorinhas",
+            tag: "Alto Jequitibá • 9h às 17h",
+            desc: "Várias quedas d'água e piscinas naturais interligadas por trilhas fáceis, com restaurante e estrutura completa. Perfeito para curtir sem ficar dirigindo de um lado pro outro."
+          },
+          {
+            id: "d3-preparar",
+            period: "Fim de tarde",
+            name: "Retorno ao Coração do Alto Chalés",
+            tag: "Descanso & banho quente",
+            desc: "Volta tranquila para o chalé, banho relaxante e tempo de sobra para se arrumar para receber 2027."
+          },
+          {
+            id: "d3-reveillon",
+            period: "Noite de Virada • 31/12",
+            name: "Jantar de Réveillon Romântico de Carlos & Luísa",
+            tag: "2 sugestões especiais",
+            desc: "Opção 1: Jantar especial no Estância Gourmet (Rua Vale Verde — consultar reserva antes). Opção 2: Noite privativa no Coração do Alto Chalés com espumante gelado, queijos, frutas e vista da serra."
+          }
+        ]
+      },
+      4: {
+        title: "Despedida com Queda Clássica",
+        subtitle: "Sexta-feira, 01 de janeiro de 2027",
+        badge: "Primeiro dia do ano nas montanhas",
+        tip: "Um último banho de energia renovada pela manhã e um café doce antes de pegar a estrada de volta para casa.",
+        activities: [
+          {
+            id: "d4-bonita",
+            period: "Manhã • 08h30",
+            name: "Cachoeira Bonita",
+            tag: "Clássico do Caparaó • 8h30 às 17h",
+            desc: "Comece o ano novo diante de uma das quedas mais marcantes e fotogênicas de Alto Caparaó. Luz incrível pela manhã e energia renovada."
+          },
+          {
+            id: "d4-lavie",
+            period: "Tarde • 17h00",
+            name: "La Vie Cafeteria",
+            tag: "Centro • 17h às 22h",
+            desc: "Se estiverem saindo no fim da tarde, fechem a viagem com um café especial e um doce bem gostoso antes de se despedir da serra."
+          }
+        ]
+      }
+    };
+
+    const defaultChecklist = [
+      { id: "c1", category: "cachoeiras", text: "Roupas de banho e toalhas de secagem rápida", done: false },
+      { id: "c2", category: "cachoeiras", text: "Calçado antiderrapante / papete ou tênis leve", done: false },
+      { id: "c3", category: "cachoeiras", text: "Protetor solar, repelente e boné/chapéu", done: false },
+      { id: "c4", category: "cachoeiras", text: "Capa de chuva leve e muda de roupa seca", done: false },
+      { id: "c5", category: "reveillon", text: "Look confortável e especial para a virada", done: false },
+      { id: "c6", category: "reveillon", text: "Espumante / vinho e taças (caso fique no chalé)", done: false },
+      { id: "c7", category: "reveillon", text: "Queijos, frutas ou petiscos favoritos do casal", done: false },
+      { id: "c8", category: "reveillon", text: "Casaco leve para a noite fresca na serra (17°C)", done: false },
+      { id: "c9", category: "carro", text: "Revisão rápida do Fox (pneus, freios e palhetas)", done: false },
+      { id: "c10", category: "carro", text: "Mapas offline baixados no celular", done: false },
+      { id: "c11", category: "carro", text: "Carregador veicular e cabo USB", done: false },
+      { id: "c12", category: "carro", text: "Dinheiro trocado (para cafés e entradas rurais)", done: false },
+    ];
+
+    // ============================
+    // ESTADO E LOCALSTORAGE
+    // ============================
+    const STORAGE_KEYS = {
+      couple: "caparao_couple_name",
+      completed: "caparao_completed_activities",
+      checklist: "caparao_checklist_items",
+      diary: "caparao_diary_notes"
+    };
+
+    let currentDay = 1;
+    let completedActivities = JSON.parse(localStorage.getItem(STORAGE_KEYS.completed) || "[]");
+    let checklistItems = JSON.parse(localStorage.getItem(STORAGE_KEYS.checklist) || "null") || defaultChecklist;
+    let diaryNotes = JSON.parse(localStorage.getItem(STORAGE_KEYS.diary) || "[]");
+
+    // ============================
+    // UTILITÁRIOS VISUAIS
+    // ============================
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("opacity-0", "pointer-events-none");
+      toast.classList.add("opacity-100");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0", "pointer-events-none");
+      }, 2400);
+    }
+
+    function launchHearts(originEl) {
+      const rect = originEl ? originEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+      const emojis = ["♥", "✨", "🌿", "💛"];
+      for (let i = 0; i < 8; i++) {
+        const span = document.createElement("span");
+        span.className = "floating-particle";
+        span.textContent = emojis[i % emojis.length];
+        span.style.left = (rect.left + rect.width / 2 + (Math.random() - 0.5) * 40) + "px";
+        span.style.top = (rect.top + rect.height / 2) + "px";
+        span.style.setProperty("--dx", `${(Math.random() - 0.5) * 140}px`);
+        span.style.setProperty("--rot", `${(Math.random() - 0.5) * 60}deg`);
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 1600);
+      }
+    }
+
+    // ============================
+    // CONTAGEM REGRESSIVA
+    // ============================
+    function updateCountdown() {
+      const target = new Date("2026-12-29T08:00:00-03:00").getTime();
+      const now = Date.now();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdownGrid").classList.add("hidden");
+        document.getElementById("countdownLabel").classList.add("hidden");
+        document.getElementById("welcomeMessage").classList.remove("hidden");
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cdDays").textContent = String(days).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cdMinutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("cdSeconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    // ============================
+    // NOME DO CASAL
+    // ============================
+    function initCoupleName() {
+      const saved = localStorage.getItem(STORAGE_KEYS.couple);
+      if (saved) {
+        document.getElementById("coupleDisplay").textContent = saved;
+      }
+
+      const modal = document.getElementById("coupleModal");
+      const input = document.getElementById("coupleInput");
+
+      document.getElementById("editCoupleBtn").addEventListener("click", () => {
+        input.value = document.getElementById("coupleDisplay").textContent;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        setTimeout(() => input.focus(), 50);
+      });
+
+      const closeModal = () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      };
+
+      document.getElementById("cancelCoupleBtn").addEventListener("click", closeModal);
+      document.getElementById("saveCoupleBtn").addEventListener("click", () => {
+        const val = input.value.trim() || "Carlos & Luísa";
+        localStorage.setItem(STORAGE_KEYS.couple, val);
+        document.getElementById("coupleDisplay").textContent = val;
+        closeModal();
+        showToast("Nomes atualizados com carinho ♥");
+      });
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+    }
+
+    // ============================
+    // ROTEIRO E PROGRESSO
+    // ============================
+    function updateOverallProgress() {
+      const allIds = Object.values(itineraryData).flatMap(d => d.activities.map(a => a.id));
+      const doneCount = allIds.filter(id => completedActivities.includes(id)).length;
+      const pct = allIds.length ? Math.round((doneCount / allIds.length) * 100) : 0;
+      document.getElementById("overallProgressText").textContent = `${pct}% (${doneCount}/${allIds.length})`;
+      document.getElementById("overallProgressBar").style.width = `${pct}%`;
+    }
+
+    function renderDay(dayNum) {
+      currentDay = Number(dayNum);
+      const data = itineraryData[currentDay];
+      const container = document.getElementById("dayContent");
+
+      // Atualiza visual das abas
+      document.querySelectorAll(".day-tab").forEach(btn => {
+        const isActive = Number(btn.dataset.day) === currentDay;
+        if (isActive) {
+          btn.className = "day-tab active cursor-pointer rounded-2xl p-3 sm:p-4 text-left transition-all border border-champagne/40 bg-forest text-cream shadow-soft";
+          btn.querySelector("div:first-child").className = "text-[10px] sm:text-xs uppercase tracking-[0.18em] text-goldSoft";
+          btn.querySelector("div:last-child").className = "text-[11px] opacity-85 mt-1 truncate";
+        } else {
+          btn.className = "day-tab cursor-pointer rounded-2xl p-3 sm:p-4 text-left transition-all border border-linen bg-cream/90 hover:bg-sand text-forest";
+          btn.querySelector("div:first-child").className = "text-[10px] sm:text-xs uppercase tracking-[0.18em] text-terracotta";
+          btn.querySelector("div:last-child").className = "text-[11px] text-bark/70 mt-1 truncate";
+        }
+      });
+
+      const cardsHtml = data.activities.map(act => {
+        const isDone = completedActivities.includes(act.id);
+        return `
+          <div class="rounded-2xl p-5 border transition-all ${isDone ? 'bg-olive/10 border-olive/40' : 'bg-cream border-linen hover:border-champagne/60'} flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="text-xs font-semibold text-terracotta uppercase tracking-wider">${act.period}</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-sand text-forest font-medium">${act.tag}</span>
+              </div>
+              <h4 class="font-serif text-2xl font-semibold text-forest ${isDone ? 'line-through decoration-champagne' : ''}">${act.name}</h4>
+              <p class="text-sm text-bark/80 mt-1 leading-relaxed">${act.desc}</p>
+            </div>
+            <button
+              type="button"
+              data-toggle-activity="${act.id}"
+              class="cursor-pointer shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition border ${isDone ? 'bg-olive text-cream border-olive' : 'bg-white/70 text-forest border-champagne/60 hover:bg-champagne/20'}"
+            >
+              <span>${isDone ? '✓ Vivemos isso!' : 'Marcar concluído'}</span>
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      container.className = "";
+      void container.offsetWidth; // reinicia animação
+      container.className = "tab-panel glass-card rounded-3xl p-5 sm:p-8 shadow-soft";
+      container.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-5 border-b border-linen">
+          <div>
+            <div class="text-xs uppercase tracking-[0.18em] text-olive font-semibold">${data.subtitle}</div>
+            <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-forest mt-0.5">${data.title}</h3>
+          </div>
+          <span class="self-start sm:self-center inline-flex items-center px-3.5 py-1.5 rounded-full bg-champagne/20 border border-champagne/40 text-forest text-xs font-semibold">
+            ${data.badge}
+          </span>
+        </div>
+
+        <div class="mb-6 rounded-2xl bg-sand/70 border border-linen px-4 py-3 text-sm text-forest flex items-start gap-2.5">
+          <span class="text-champagne text-base leading-none mt-0.5">✦</span>
+          <p><strong class="font-semibold">Dica do dia:</strong> ${data.tip}</p>
+        </div>
+
+        <div class="space-y-4">
+          ${cardsHtml}
+        </div>
+      `;
+
+      container.querySelectorAll("[data-toggle-activity]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.toggleActivity;
+          if (completedActivities.includes(id)) {
+            completedActivities = completedActivities.filter(x => x !== id);
+            showToast("Passeio desmarcado");
+          } else {
+            completedActivities.push(id);
+            launchHearts(btn);
+            showToast("Mais uma memória marcada ♥");
+          }
+          localStorage.setItem(STORAGE_KEYS.completed, JSON.stringify(completedActivities));
+          updateOverallProgress();
+          renderDay(currentDay);
+        });
+      });
+    }
+
+    // ============================
+    // CHECKLIST INTERATIVO
+    // ============================
+    function renderChecklist() {
+      const categories = [
+        { key: "cachoeiras", title: "Cachoeiras & Trilhas", icon: "💧" },
+        { key: "reveillon", title: "Noite de Réveillon", icon: "🥂" },
+        { key: "carro", title: "Carro & Estradas", icon: "🚗" }
+      ];
+
+      const grid = document.getElementById("checklistGrid");
+      grid.innerHTML = categories.map(cat => {
+        const items = checklistItems.filter(i => i.category === cat.key);
+        const listHtml = items.map(item => `
+          <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-sand/50 transition cursor-pointer group">
+            <input type="checkbox" data-check-id="${item.id}" ${item.done ? "checked" : ""} class="mt-0.5 accent-forest w-4 h-4 rounded cursor-pointer" />
+            <span class="text-sm flex-1 leading-snug ${item.done ? "line-through text-bark/45" : "text-bark/85"}">${item.text}</span>
+            <button type="button" data-delete-id="${item.id}" class="opacity-0 group-hover:opacity-100 text-bark/40 hover:text-terracotta text-xs px-1 cursor-pointer transition" title="Remover">✕</button>
+          </label>
+        `).join("");
+
+        return `
+          <div class="rounded-2xl bg-cream/80 border border-linen p-4 flex flex-col">
+            <div class="flex items-center gap-2 pb-3 mb-2 border-b border-linen">
+              <span class="text-lg">${cat.icon}</span>
+              <h3 class="font-serif text-xl font-semibold text-forest">${cat.title}</h3>
+            </div>
+            <div class="space-y-1 flex-1">${listHtml || '<p class="text-xs text-bark/50 italic p-2">Nenhum item aqui ainda.</p>'}</div>
+          </div>
+        `;
+      }).join("");
+
+      const doneCount = checklistItems.filter(i => i.done).length;
+      const total = checklistItems.length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      document.getElementById("checklistStats").textContent = `${doneCount} de ${total} na mala`;
+      document.getElementById("checklistProgressBar").style.width = `${pct}%`;
+
+      grid.querySelectorAll("[data-check-id]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const item = checklistItems.find(i => i.id === cb.dataset.checkId);
+          if (item) {
+            item.done = cb.checked;
+            localStorage.setItem(STORAGE_KEYS.checklist, JSON.stringify(checklistItems));
+            renderChecklist();
+          }
+        });
+      });
+
+      grid.querySelectorAll("[data-delete-id]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          checklistItems = checklistItems.filter(i => i.id !== btn.dataset.deleteId);
+          localStorage.setItem(STORAGE_KEYS.checklist, JSON.stringify(checklistItems));
+          renderChecklist();
+        });
+      });
+    }
+
+    function initChecklistForm() {
+      document.getElementById("addChecklistForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const cat = document.getElementById("newItemCategory").value;
+        const input = document.getElementById("newItemText");
+        const text = input.value.trim();
+        if (!text) return;
+
+        checklistItems.push({
+          id: "c_" + Date.now(),
+          category: cat,
+          text,
+          done: false
+        });
+        localStorage.setItem(STORAGE_KEYS.checklist, JSON.stringify(checklistItems));
+        input.value = "";
+        renderChecklist();
+        showToast("Item adicionado à mala!");
+      });
+    }
+
+    // ============================
+    // DIÁRIO & MEMÓRIAS
+    // ============================
+    function renderDiary() {
+      const list = document.getElementById("diaryList");
+      if (!diaryNotes.length) {
+        list.innerHTML = `<p class="text-sm text-bark/55 italic bg-sand/40 rounded-2xl p-4 text-center">As primeiras memórias desta viagem ainda serão escritas... ✨</p>`;
+        return;
+      }
+
+      list.innerHTML = diaryNotes.map(note => `
+        <div class="rounded-2xl bg-cream border border-linen p-4 relative group">
+          <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-olive mb-1">
+            <span>${note.date}</span>
+            <button type="button" data-delete-note="${note.id}" class="cursor-pointer opacity-60 hover:opacity-100 text-terracotta transition">Remover</button>
+          </div>
+          <p class="text-sm text-bark/90 leading-relaxed whitespace-pre-wrap">${note.text}</p>
+        </div>
+      `).join("");
+
+      list.querySelectorAll("[data-delete-note]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          diaryNotes = diaryNotes.filter(n => n.id !== btn.dataset.deleteNote);
+          localStorage.setItem(STORAGE_KEYS.diary, JSON.stringify(diaryNotes));
+          renderDiary();
+        });
+      });
+    }
+
+    function initDiary() {
+      document.getElementById("saveDiaryBtn").addEventListener("click", (e) => {
+        const input = document.getElementById("diaryNoteInput");
+        const text = input.value.trim();
+        if (!text) {
+          showToast("Escreva uma frase antes de guardar ♥");
+          return;
+        }
+        const dateStr = new Date().toLocaleDateString("pt-BR", {
+          day: "2-digit",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+        diaryNotes.unshift({
+          id: "n_" + Date.now(),
+          date: dateStr,
+          text
+        });
+        localStorage.setItem(STORAGE_KEYS.diary, JSON.stringify(diaryNotes));
+        input.value = "";
+        renderDiary();
+        launchHearts(e.currentTarget);
+        showToast("Memória guardada com sucesso ✨");
+      });
+    }
+
+    // ============================
+    // INICIALIZAÇÃO
+    // ============================
+    document.querySelectorAll(".day-tab").forEach(btn => {
+      btn.addEventListener("click", () => renderDay(btn.dataset.day));
+    });
+
+    initCoupleName();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    renderDay(1);
+    updateOverallProgress();
+    renderChecklist();
+    initChecklistForm();
+    renderDiary();
+    initDiary();
+  </script>
+</body>
+</html>
